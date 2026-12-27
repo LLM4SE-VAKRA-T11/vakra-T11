@@ -1,0 +1,9 @@
+# How the runner and the scorer reach the tools. Same as IBM's, but pinned to docker
+# (IBM's own config tries podman first).
+tasks:
+  3:
+    mode: stdio
+    container_name: capability_3_multihop_reasoning
+    container_runtime: docker
+    container_env: {CAPABILITY_ID: "3", MCP_DB_ROOT: /app/db}
+    container_command: [python, /app/mcp_dispatch.py]
