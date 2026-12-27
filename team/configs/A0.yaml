@@ -1,0 +1,16 @@
+# A0: IBM's original agent, exactly as shipped. The baseline everything is compared to.
+agent: ibm            # "ibm", or "package.module:ClassName" for one of ours
+top_k_tools: 128      # IBM's default: big tool lists are cut to the 128 closest to the question
+max_rounds: 20        # stop after 20 model turns. Without it, a looping agent could go on for 10,000 steps.
+timeout_s: 900        # IBM's default is 300. Raised so waiting on a rate limit doesn't lose a question.
+llm:
+  model: openai/gpt-oss-120b
+  base_url: https://api.deepinfra.com/v1/openai
+  key_env: DEEPINFRA_API_KEY
+  temperature: 0
+  usd_per_1m_input: 0.037     # list price, 16 Dec 2026. Only used for the cost printout.
+  usd_per_1m_output: 0.17
+judge:                # the official scoring model, gpt-oss-120b
+  base_url: https://api.deepinfra.com/v1/openai
+  key_env: DEEPINFRA_API_KEY
+  k: 1                # 1 while developing, 3 for numbers in the report

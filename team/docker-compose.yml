@@ -1,0 +1,12 @@
+# Subtask 3 only. Same image and settings as IBM's compose file, but the databases
+# live in team/data so IBM's folders stay untouched.
+name: t11
+services:
+  capability_3_multihop_reasoning:
+    image: benchmark_environ
+    container_name: capability_3_multihop_reasoning
+    environment:
+      MCP_VERIFY_CHECKSUMS: "1"
+    volumes:
+      - ./data/databases:/app/db:ro
+      - ../environment/configs:/app/environment/configs:ro
